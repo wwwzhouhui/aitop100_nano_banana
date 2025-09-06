@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  # AiTop100 图片AI处理服务
+  aitop100-app:
+    build: .
+    container_name: aitop100-nano-banana
+    ports:
+      - "8000:8000"    # FastAPI 服务端口
+      - "7860:7860"    # Gradio 前端端口
+    environment:
+      - FASTAPI_PORT=8000
+      - GRADIO_PORT=7860
+      - HOST=0.0.0.0
+      - LOG_LEVEL=INFO
+      - LOG_DIR=logs
+      # AiTop100 API Token (需要用户提供)
+      - AITOP100_TOKEN=${AITOP100_TOKEN:-}
+    volumes:
+      # 持久化日志
+      - ./logs:/app/logs
+      # 持久化生成的图片
+      - ./generated_images:/app/generated_images
+      # 示例图片目录
+      - ./pictures:/app/pictures
+      # 环境变量文件挂载
+      - ./.env:/app/.env:ro
+      # nano-banana 手册文件
+      - ./ZHO-nano-banana-Creation_README.md:/app/ZHO-nano-banana-Creation_README.md:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "sh", "-c", "curl -f http://localhost:8000/health && curl -f http://localhost:7860/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    networks:
+      - aitop100-network
+
+networks:
+  aitop100-network:
+    driver: bridge
+
+volumes:
+  logs:
+    driver: local
+  generated_images:
+    driver: local

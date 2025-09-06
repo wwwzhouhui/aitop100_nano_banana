@@ -1,0 +1,11 @@
+fastapi==0.116.1
+uvicorn[standard]>=0.35.0
+python-multipart>=0.0.20
+requests>=2.32.4
+pillow>=11.3.0
+python-dotenv>=1.1.0
+gradio>=5.44.1
+pydantic>=2.5.0
+
+# Optional MCP related (not used in current project)
+# mcp[cli]>=1.9.4

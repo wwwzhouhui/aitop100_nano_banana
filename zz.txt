@@ -1,0 +1,75 @@
+1.第一步上传照片
+  curl ^"https://aitop100-api.hytch.com/api/wise/ai/uploadChatImage^" ^
+  -H ^"accept: application/json, text/plain, */*^" ^
+  -H ^"accept-language: zh-CN,zh;q=0.9^" ^
+  -H ^"authorization: eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjpudWxsLCJleHAiOjE3NTc3MzEwMTMsInVzZXJJZCI6MzQwMzY1LCJpYXQiOjE3NTcxMjYyMTMsInVzZXJuYW1lIjoiMTcwOTU3Mjg4MTIifQ.YhgfEyQM1eJqLPFgQsXs_aAU9kXL1n-vty0PmgCGBOg^" ^
+  -H ^"content-type: application/json^" ^
+  -H ^"origin: https://www.aitop100.cn^" ^
+  -H ^"priority: u=1, i^" ^
+  -H ^"sec-ch-ua: ^\^"Not A(Brand^\^";v=^\^"8^\^", ^\^"Chromium^\^";v=^\^"132^\^", ^\^"Google Chrome^\^";v=^\^"132^\^"^" ^
+  -H ^"sec-ch-ua-mobile: ?0^" ^
+  -H ^"sec-ch-ua-platform: ^\^"Windows^\^"^" ^
+  -H ^"sec-fetch-dest: empty^" ^
+  -H ^"sec-fetch-mode: cors^" ^
+  -H ^"sec-fetch-site: cross-site^" ^
+  -H ^"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36^" ^
+  --data-raw ^"^{^\^"image^\^":^\^"/9j/4AAQSkZJRgABAQAAAQABAAD...."^}^"
+
+返回上传图片地址信息
+https://aitop100app-1251510006.cos.ap-shanghai.myqcloud.com/chatImage/19aa824f-3398-4aca-aa10-cdb84fb619a5.jpg?imageMogr2/format/webp
+
+2.第二步提交接口
+curl ^"https://aitop100-api.hytch.com/api/wise/ai/see^" ^
+  -H ^"accept: text/event-stream^" ^
+  -H ^"accept-language: zh-CN,zh;q=0.9^" ^
+  -H ^"authorization: eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjpudWxsLCJleHAiOjE3NTc3MzEwMTMsInVzZXJJZCI6MzQwMzY1LCJpYXQiOjE3NTcxMjYyMTMsInVzZXJuYW1lIjoiMTcwOTU3Mjg4MTIifQ.YhgfEyQM1eJqLPFgQsXs_aAU9kXL1n-vty0PmgCGBOg^" ^
+  -H ^"content-type: application/json^" ^
+  -H ^"origin: https://www.aitop100.cn^" ^
+  -H ^"priority: u=1, i^" ^
+  -H ^"sec-ch-ua: ^\^"Not A(Brand^\^";v=^\^"8^\^", ^\^"Chromium^\^";v=^\^"132^\^", ^\^"Google Chrome^\^";v=^\^"132^\^"^" ^
+  -H ^"sec-ch-ua-mobile: ?0^" ^
+  -H ^"sec-ch-ua-platform: ^\^"Windows^\^"^" ^
+  -H ^"sec-fetch-dest: empty^" ^
+  -H ^"sec-fetch-mode: cors^" ^
+  -H ^"sec-fetch-site: cross-site^" ^
+  -H ^"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36^" ^
+  --data-raw ^"^{^\^"message^\^":^\^"^请^帮^我^这^个^这^个^照^片^里^面^增^加^一^个^机^器^猫^<p^>^!^[^](https://aitop100app-1251510006.cos.ap-shanghai.myqcloud.com/chatImage/19aa824f-3398-4aca-aa10-cdb84fb619a5.jpg?imageMogr2/format/webp)^</p^>^\^",^\^"model^\^":^\^"gemini-2.5-flash-image-preview:streamGenerateContent^\^",^\^"tip^\^":^\^" ^\^",^\^"id^\^":^\^"340365_3bd93e95-5d29-495e-b6b2-d707827ac844^\^",^\^"webSearch^\^":false^}^"
+
+返回
+{
+    "code": 0,
+    "message": "处理成功",
+    "data": {
+        "totalCount": 2,
+        "pageSize": 100,
+        "totalPage": 1,
+        "currPage": 1,
+        "list": [
+            {
+                "chatId": "340365_bab9379e-4ef7-469b-aa5f-bc2d0e3fdffe",
+                "parentSession": null,
+                "childrenSessions": null,
+                "chatTitle": "这个美女头上带个花环<p>![](https://aitop100app-1251510006.cos.ap-shanghai.myqcloud.com/chatImage/6899441d-fd05-4c07-ba56-b0ed38f888c2.jpg?imageMogr2/format/webp)</p>",
+                "id": 8652,
+                "createTime": "2025-09-06 11:05:53",
+                "createUser": 340365,
+                "updateTime": null,
+                "updateUser": null
+            },
+            {
+                "chatId": "340365_3bd93e95-5d29-495e-b6b2-d707827ac844",
+                "parentSession": null,
+                "childrenSessions": null,
+                "chatTitle": "turn this photo into a character figure. Behind it, place a box with the character’s image printed on it, and a computer showing the Blender modeling process on its screen. In front of the box, add a round plastic base with the character figure standing on it. Make the PVC material look clear, and set the scene indoors if possible.<p>![](https://aitop100app-1251510006.cos.ap-shanghai.myqcloud.com/chatImage/62bf7b2a-1e65-4d2d-9aa9-bda5b817e24b.jpg?imageMogr2/format/webp)</p>",
+                "id": 8642,
+                "createTime": "2025-09-06 10:37:42",
+                "createUser": 340365,
+                "updateTime": null,
+                "updateUser": null
+            }
+        ],
+        "tabelIndex": "0",
+        "externData": null
+    },
+    "success": true
+}
