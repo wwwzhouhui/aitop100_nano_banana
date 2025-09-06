@@ -338,6 +338,47 @@ def copy_result_to_input(result_image_path):
         return Image.open(result_image_path)
     return None
 
+def load_sample_image(evt: gr.SelectData):
+    """从预览图库中加载选中的图片到输入区域"""
+    try:
+        # 获取选中的图片索引
+        selected_index = evt.index
+        
+        # 预置图片路径列表
+        sample_images = [
+            "pictures/00036-3370768663.jpeg",
+            "pictures/00183-2069937207.jpeg"
+        ]
+        
+        if selected_index < len(sample_images):
+            selected_image_path = sample_images[selected_index]
+            
+            # 确保路径存在
+            if os.path.exists(selected_image_path):
+                from PIL import Image
+                print(f"✅ 成功加载示例图片{selected_index + 1}: {selected_image_path}")
+                image = Image.open(selected_image_path)
+                # 使用 gr.Info 显示用户友好的提示信息
+                import gradio as gr
+                gr.Info(f"✅ 已加载示例图片{selected_index + 1}，现在您可以输入修改提示词！")
+                return image
+            else:
+                print(f"❌ 图片文件不存在: {selected_image_path}")
+                import gradio as gr
+                gr.Warning("❌ 示例图片文件不存在，请检查文件路径")
+                return None
+        else:
+            print(f"❌ 选中的图片索引超出范围: {selected_index}")
+            import gradio as gr
+            gr.Warning("❌ 选中的图片无效")
+            return None
+            
+    except Exception as e:
+        print(f"❌ 加载示例图片时出错: {str(e)}")
+        import gradio as gr
+        gr.Error(f"❌ 加载示例图片时出错: {str(e)}")
+        return None
+
 def create_gradio_interface():
     """创建Gradio界面"""
     app = GradioAiTop100App()
@@ -357,8 +398,8 @@ def create_gradio_interface():
         """加载当前Token"""
         return load_env_config()
     
-    with gr.Blocks(title="AiTop100 图片AI处理工具", theme=gr.themes.Soft()) as demo:
-        gr.Markdown("# 🎨 AiTop100 图片AI处理工具")
+    with gr.Blocks(title="AiTop100 图片AI处理工具—nano_banana", theme=gr.themes.Soft()) as demo:
+        gr.Markdown("# 🎨 AiTop100 图片AI处理工具-nano_banana")
         gr.Markdown("基于AiTop100 API的图片修改工具，支持中英文提示词")
         
         with gr.Tabs():
@@ -379,6 +420,45 @@ def create_gradio_interface():
                             lines=3
                         )
                         image_modify_btn = gr.Button("✨ 修改图片", variant="primary")
+                        
+                        # 添加图片预览选择
+                        gr.Markdown("### 📎 快速体验 - 选择预置图片")
+                        gr.Markdown("💡 **使用说明：** 点击下方任意示例图片，即可自动加载到上方的图片上传区域")
+                        with gr.Row():
+                            sample_gallery = gr.Gallery(
+                                value=[
+                                    "pictures/00036-3370768663.jpeg",
+                                    "pictures/00183-2069937207.jpeg"
+                                ],
+                                label="点击选择预置图片（示例图片1 | 示例图片2）",
+                                show_label=True,
+                                elem_id="sample_gallery",
+                                columns=2,
+                                rows=1,
+                                object_fit="contain",
+                                height=200,
+                                interactive=True,
+                                show_share_button=False,
+                                show_download_button=False
+                            )
+                        
+                        # 添加提示词建议
+                        gr.Markdown("### 💡 提示词建议")
+                        with gr.Row():
+                            prompt_examples = gr.Examples(
+                                examples=[
+                                    ["添加一只可爱的小猫咪"],
+                                    ["将背景改为星空"],
+                                    ["添加彩虹和阳光效果"],
+                                    ["让人物戴上墨镜"],
+                                    ["添加一些花朵装饰"],
+                                    ["Make it more colorful"],
+                                    ["Add a robot in the scene"],
+                                    ["Change the lighting to sunset"]
+                                ],
+                                inputs=image_prompt,
+                                label="点击使用示例提示词"
+                            )
                     
                     with gr.Column():
                         image_result_image = gr.Image(label="修改后的图片", type="filepath")
@@ -394,6 +474,12 @@ def create_gradio_interface():
                 copy_to_input_btn.click(
                     fn=copy_result_to_input,
                     inputs=[image_result_image],
+                    outputs=[input_image]
+                )
+                
+                # 添加图片预览选择事件
+                sample_gallery.select(
+                    fn=load_sample_image,
                     outputs=[input_image]
                 )
             
