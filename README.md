@@ -51,7 +51,7 @@ aitop100/
 
 ```bash
 # 拉取镜像
-docker pull wwwzhouhui569/aitop100-nano-banana:0.0.1
+docker pull wwwzhouhui569/aitop100-nano-banana:latest
 
 # 运行容器
 docker run -d \
@@ -61,7 +61,7 @@ docker run -d \
   -e AITOP100_TOKEN=your_token_here \
   -v $(pwd)/logs:/app/logs \
   -v $(pwd)/generated_images:/app/generated_images \
-  wwwzhouhui569/aitop100-nano-banana:0.0.1
+  wwwzhouhui569/aitop100-nano-banana:latest
 ```
 
 #### 2. 访问服务
@@ -144,8 +144,8 @@ python3 app.py
 
 ```bash
 # 1. 拉取镜像并启动
-docker pull wwwzhouhui569/aitop100-nano-banana:0.0.1
-docker run -d --name aitop100-nano-banana -p 7860:7860 -p 8000:8000 -e AITOP100_TOKEN=your_token_here wwwzhouhui569/aitop100-nano-banana:0.0.1
+docker pull wwwzhouhui569/aitop100-nano-banana:latest
+docker run -d --name aitop100-nano-banana -p 7860:7860 -p 8000:8000 -e AITOP100_TOKEN=your_token_here wwwzhouhui569/aitop100-nano-banana:latest
 
 # 2. 访问Web界面
 # 浏览器打开: http://localhost:7860

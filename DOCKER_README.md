@@ -15,7 +15,7 @@
 #### 1. 拉取镜像
 
 ```bash
-docker pull wwwzhouhui569/aitop100-nano-banana:0.0.1
+docker pull wwwzhouhui569/aitop100-nano-banana:latest
 ```
 
 #### 2. 运行容器
@@ -29,7 +29,7 @@ docker run -d \
   -v $(pwd)/logs:/app/logs \
   -v $(pwd)/generated_images:/app/generated_images \
   -v $(pwd)/.env:/app/.env:ro \
-  wwwzhouhui569/aitop100-nano-banana:0.0.1
+  wwwzhouhui569/aitop100-nano-banana:latest
 ```
 
 #### 3. 访问服务
@@ -47,7 +47,7 @@ docker run -d \
 ```yaml
 services:
   aitop100-app:
-    image: wwwzhouhui569/aitop100-nano-banana:0.0.1
+    image: wwwzhouhui569/aitop100-nano-banana:latest
     # 注释掉或删除 build: . 行
 ```
 
